@@ -1,0 +1,48 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Build / output
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.venv/*
+.python-version
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.swp
+*~
+
+# Test / coverage
+coverage/
+.pytest_cache/
+.coverage
+
+# Database
+*.sqlite3
+
+# Misc
+.history/
+.cache/
+
+requirements.md

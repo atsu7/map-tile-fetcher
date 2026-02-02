@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Map Tile Fetch & Merge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>地図タイル結合ダウンロードツール</h1>
+
+    <section class="controls">
+      <div class="row">
+        <label>Zoom (Z)
+          <input id="z" type="number" value="12" min="0" max="22" />
+        </label>
+        <label>Xmin
+          <input id="xmin" type="number" value="2048" />
+        </label>
+        <label>Ymin
+          <input id="ymin" type="number" value="1365" />
+        </label>
+        <label>Xmax
+          <input id="xmax" type="number" value="2049" />
+        </label>
+        <label>Ymax
+          <input id="ymax" type="number" value="1366" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>タイルURLテンプレート
+          <select id="preset">
+            <option value="https://tile.openstreetmap.org/{z}/{x}/{y}.png">OpenStreetMap.org</option>
+            <option value="https://tile.openstreetmap.jp/{z}/{x}/{y}.png">OpenStreetMap.jp</option>
+            <option value="https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png">国土地理院標準地図</option>
+            <option value="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg">国土地理院写真</option>
+            <option value="custom">カスタム...</option>
+          </select>
+        </label>
+        <input id="template" type="text" value="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        <label class="swOriginLabel"><input id="swOrigin" type="checkbox" disabled /> 南西原点（Y座標を反転）</label>
+      </div>
+
+      <div class="row buttons">
+        <button id="generate">生成（fetch & 合成）</button>
+        <button id="download" disabled>ダウンロード</button>
+        <button id="cancel" disabled>キャンセル</button>
+        <button id="retry" disabled>失敗分再試行</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="tileInfo" class="tileInfo" aria-live="polite"></div>
+      <div id="failures" class="failures"></div>
+    </section>
+
+    <section class="preview">
+      <h2>プレビュー</h2>
+      <div id="previewWrap">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+    </section>
+
+    <footer class="notes">
+      <p>注意: ブラウザの CORS 制約により、外部タイル取得がブロックされる場合があります。</p>
+    </footer>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
